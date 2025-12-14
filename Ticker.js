@@ -10,7 +10,7 @@ class Ticker{
             if (tickFirst) 
                 this.tick();
             else 
-                this.tickEvent = setTimeout(this.tick, this.time);
+                this.tickEvent = setTimeout(() => {this.tick()}, this.time);
         }
         updateTime = function(time){
             this.time = time;
@@ -24,7 +24,7 @@ class Ticker{
             for (let i = 0; i < this.callbacks.length; i++) {
                 this.callbacks[i]();
             }
-            setTimeout(this.tick, this.time);
+            setTimeout(()=>{this.tick()}, this.time);
         }
         stop = function(){
             this.isTicking = false;
@@ -35,6 +35,10 @@ class Ticker{
             if (this.tickFirst) 
                 this.tick();
             else
-                this.tickEvent = setTimeout(this.tick, this.time);
+                this.tickEvent = setTimeout(() => {this.tick()}, this.time);
+        }
+        pauseFor = function(time){
+            this.stop();
+            setTimeout(() => {this.start();}, time);
         }
     }
