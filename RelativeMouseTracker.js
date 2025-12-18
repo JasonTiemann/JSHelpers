@@ -57,11 +57,11 @@ class RelativeMouseTracker{
 
     #mouseMoved(e){
         for (let i = 0; i < this.elements.length; i++)
-            this.elements[i].sendDifference(e.clientX, e.clientY);
+            this.elements[i].sendDifference(e.pageX, e.pageY);
     }
 
     #mouseOff(e){
         for (let i = 0; i < this.elements.length; i++)
-            this.elements[i].sendDifference(-1, 0);
+            this.elements[i].mouseOff();
     }
 }
